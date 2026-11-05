@@ -1,0 +1,77 @@
+App\Entity\Location:
+    properties:
+        city:
+            - NotBlank:
+                  message: 'Podaj nazwę miejscowości.'
+                  groups: [create, edit]
+
+            - Length:
+                  min: 3
+                  minMessage: 'Nazwa musi mieć co najmniej 3 znaki.'
+                  groups: [create]
+
+            - Length:
+                  min: 2
+                  minMessage: 'Nazwa musi mieć co najmniej 2 znaki.'
+                  groups: [edit]
+
+        country:
+            - NotBlank:
+                  message: 'Wybierz państwo.'
+                  groups: [create, edit]
+
+        latitude:
+            - NotNull:
+                  message: 'Podaj szerokość geograficzną.'
+                  groups: [create, edit]
+
+            - Range:
+                  min: -90
+                  max: 90
+                  notInRangeMessage: 'Szerokość musi być od -90 do 90.'
+                  groups: [create, edit]
+
+        longitude:
+            - NotNull:
+                  message: 'Podaj długość geograficzną.'
+                  groups: [create, edit]
+
+            - Range:
+                  min: -180
+                  max: 180
+                  notInRangeMessage: 'Długość musi być od -180 do 180.'
+                  groups: [create, edit]
+
+App\Entity\Measurement:
+    properties:
+        location:
+            - NotNull:
+                  message: 'Wybierz miejscowość.'
+                  groups: [create, edit]
+
+        date:
+            - NotNull:
+                  message: 'Podaj datę prognozy.'
+                  groups: [create, edit]
+
+            - GreaterThan:
+                  value: today
+                  message: 'Nowa prognoza musi dotyczyć przyszłej daty.'
+                  groups: [create]
+
+        celsius:
+            - NotNull:
+                  message: 'Podaj temperaturę.'
+                  groups: [create, edit]
+
+            - Range:
+                  min: -50
+                  max: 50
+                  notInRangeMessage: 'Temperatura musi być od -50 do 50°C.'
+                  groups: [create]
+
+            - Range:
+                  min: -90
+                  max: 60
+                  notInRangeMessage: 'Temperatura musi być od -90 do 60°C.'
+                  groups: [edit]

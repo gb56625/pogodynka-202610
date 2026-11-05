@@ -58,10 +58,9 @@ class Measurement
         return $this->celsius;
     }
 
-    public function setCelsius(string $celsius): static
+    public function setCelsius(?string $celsius): static
     {
         $this->celsius = $celsius;
-
         return $this;
     }
 }
