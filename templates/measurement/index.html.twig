@@ -5,9 +5,12 @@
 {% block body %}
     <h1>Lista pomiarów</h1>
 
-    <a href="{{ path('app_measurement_new') }}" class="btn btn-primary mb-3">
-        Dodaj pomiar
-    </a>
+    {% if is_granted('ROLE_MEASUREMENT_NEW') %}
+        <a class="btn btn-primary mb-3"
+           href="{{ path('app_measurement_new') }}">
+            Dodaj pomiar
+        </a>
+    {% endif %}
 
     <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
@@ -37,15 +40,19 @@
                     </td>
 
                     <td>
-                        <a class="btn btn-sm btn-info"
-                           href="{{ path('app_measurement_show', {'id': measurement.id}) }}">
-                            Pokaż
-                        </a>
+                        {% if is_granted('ROLE_MEASUREMENT_SHOW') %}
+                            <a class="btn btn-sm btn-info"
+                               href="{{ path('app_measurement_show', {'id': measurement.id}) }}">
+                                Pokaż
+                            </a>
+                        {% endif %}
 
-                        <a class="btn btn-sm btn-warning"
-                           href="{{ path('app_measurement_edit', {'id': measurement.id}) }}">
-                            Edytuj
-                        </a>
+                        {% if is_granted('ROLE_MEASUREMENT_EDIT') %}
+                            <a class="btn btn-sm btn-warning"
+                               href="{{ path('app_measurement_edit', {'id': measurement.id}) }}">
+                                Edytuj
+                            </a>
+                        {% endif %}
                     </td>
                 </tr>
             {% else %}

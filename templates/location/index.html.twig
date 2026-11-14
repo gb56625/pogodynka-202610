@@ -5,9 +5,11 @@
 {% block body %}
     <h1>Lista lokalizacji</h1>
 
-    <a href="{{ path('app_location_new') }}" class="btn btn-primary mb-3">
-        Dodaj lokalizację
-    </a>
+    {% if is_granted('ROLE_LOCATION_NEW') %}
+        <a href="{{ path('app_location_new') }}" class="btn btn-primary mb-3">
+            Dodaj lokalizację
+        </a>
+    {% endif %}
 
     <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
@@ -31,15 +33,19 @@
                     <td>{{ location.latitude }}</td>
                     <td>{{ location.longitude }}</td>
                     <td>
-                        <a class="btn btn-sm btn-info"
-                           href="{{ path('app_location_show', {'id': location.id}) }}">
-                            Pokaż
-                        </a>
+                        {% if is_granted('ROLE_LOCATION_SHOW') %}
+                            <a class="btn btn-sm btn-info"
+                               href="{{ path('app_location_show', {'id': location.id}) }}">
+                                Pokaż
+                            </a>
+                        {% endif %}
 
-                        <a class="btn btn-sm btn-warning"
-                           href="{{ path('app_location_edit', {'id': location.id}) }}">
-                            Edytuj
-                        </a>
+                        {% if is_granted('ROLE_LOCATION_EDIT') %}
+                            <a class="btn btn-sm btn-warning"
+                               href="{{ path('app_location_edit', {'id': location.id}) }}">
+                                Edytuj
+                            </a>
+                        {% endif %}
                     </td>
                 </tr>
             {% else %}
