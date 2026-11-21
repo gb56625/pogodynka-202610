@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Service\WeatherUtil;
 use App\Entity\Location;
 use App\Repository\MeasurementRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -15,10 +16,10 @@ final class WeatherController extends AbstractController
     public function city(
         #[MapEntity(expr: 'repository.findOneByCityAndCountry(city, country)')]
         Location $location,
-        MeasurementRepository $repository
+        WeatherUtil $util
     ): Response
     {
-        $measurements = $repository->findByLocation($location);
+        $measurements = $util->getWeatherForLocation($location);
 
         return $this->render('weather/city.html.twig', [
             'location' => $location,
