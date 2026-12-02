@@ -43,5 +43,10 @@ security:
             logout:
                 path: app_logout
 
+            login_throttling:
+                max_attempts: 2 # per minute...
+                interval: '5 minutes' # ... or in custom period
+
+
     access_control:
         - { path: ^/, roles: PUBLIC_ACCESS }

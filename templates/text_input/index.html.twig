@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Text Input{% endblock %}
+
+{% block body %}
+
+    <h1>Text Submission Form</h1>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+
+    <button type="submit">
+        Submit
+    </button>
+    {{ form_end(form) }}
+
+
+    {% if submittedText is not empty %}
+        <h2 class="mt-4">Submitted Text:</h2>
+
+        <h4>Wersja bezpieczna:</h4>
+        <p>{{ submittedText }}</p>
+<!--
+        <h4>Wersja surowa:</h4>
+        <p>{{ submittedText|raw }}</p>
+-->
+    {% endif %}
+
+
+{% endblock %}
